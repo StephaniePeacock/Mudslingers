@@ -734,7 +734,8 @@
   }
 
   .wide-button {
-    min-width: 28rem;
+    min-width: 29rem;
+    font-size: calc(var(--scaled-font)*.9);
   }
 
   .reverse {
