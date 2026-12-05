@@ -1,5 +1,13 @@
 @layer reset, base, layout, components, utilities, states, overrides;
 
+@font-face {
+  font-family: "Ysabeau Infant";
+  src: url("fonts/YsabeauInfant-VariableFont_wght.ttf") format("truetype");
+  font-weight: 400 700;
+  font-display: swap;
+  size-adjust: 110%;
+}
+
 @layer reset {
   *,
   *::before,
@@ -134,11 +142,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    /* Optional push hero under the nav - also change logo color */
-    /* z-index: 10; 
-       color: var(--color-brand);
-       background-color: rgb(from var(--color-canvas) r g b / 50%);  */
   }
+
   @container (width < 68.3rem) {
     .site-header {
       flex-direction: column;
@@ -151,6 +156,7 @@
       margin-block: 2rem;
     }
   }
+
   .brand, .brand-mini {
     display: flex;
     align-items: center;
@@ -175,12 +181,48 @@
   .nav-list a {
     padding-block-end: .5rem;
   }
-  @container (width < 47.7rem) {
-    .nav-list {
-      flex-direction: column;
+
+  .js .nav-list {
+      z-index: 10;
+  }
+
+  .menu-button { display:none; }
+
+  @media (max-width:790px) {
+    .site-header {
+      padding-block: 1.5rem;
+      z-index: 15;
     }
-    .nav-list li {
-      padding-block-end: 1rem;
+    .menu-button { 
+      display:flex; 
+      position:absolute;
+      inset-block-start: 1rem;
+      inset-inline-end: 1rem;
+      background-color: var(--color-action);
+      color: var(--color-canvas);
+      font-weight: 700;
+      padding-block: .75rem;
+      padding-inline: 1.25rem;
+      border-radius: .5rem;
+      box-shadow: 2px 2px 2px var(--color-text-shadow);
+    }
+    .js .nav-list[data-open="false"] { display:none; }
+    .js .nav-list[data-open="true"] { 
+      display:block;
+      position:absolute;
+      inset-block-start:var(--spacing);
+      inset-inline-start: 0;
+      background-color: var(--color-brand);
+      padding-block-start: var(--spacing);
+      width: 100%;
+      z-index: -1;
+    }
+    .js .nav-list a{
+      display:block;
+      width: 15rem;
+      padding-block: 1rem;
+      margin-inline-start: var(--spacing);
+      margin-block: 1rem;
     }
   }
 
@@ -191,7 +233,7 @@
     width: 100%;
     min-height: 30rem;
   }
-
+  
   .hero picture, .hero picture img {
     z-index: 0;
     display: block;
@@ -207,10 +249,21 @@
   #hero-home video {
     display: block;
     width: 100%;
-    height: auto;
+    aspect-ratio: 16/5;
   }
 
   /* Add queries for the different sizes of hero video: width="640" height="640", width="1200" height="600", width="1920" height="600" */
+  @container (width < 640px) {
+    #hero-home video {
+      aspect-ratio: 1/1;
+    }
+  }
+
+  @container (width >= 640px) and (width < 1200px) {
+    #hero-home video {
+      aspect-ratio: 2/1;
+    }
+  }
 
   details[open] > *:not(summary) {
       animation: expand 0.6s ease-out;
@@ -428,8 +481,8 @@
     border-radius: .75rem;
     font-weight: 700;
     border: 1px solid var(--color-muted);
-    box-shadow: 2px 2px 2px var(--color-muted);
-    max-width: 20rem;
+    box-shadow: 2px 2px 2px var(--color-text-shadow);
+    max-width: 25rem;
     text-align: center;
   }
 
@@ -716,11 +769,11 @@
     outline: 2px solid var(--color-callout);
     outline-offset: 5px;
   }
-  header a:focus-visible, header a:hover, .callout a:focus-visible, .callout a:hover, footer a:hover, footer a:focus-visible, .hero-content a:focus-visible, .hero-content a:hover {
+  header a:focus-visible, header a:hover, .callout a:focus-visible, .callout a:hover, footer a:hover, footer a:focus-visible, .hero-content a:focus-visible, .hero-content a:hover, .menu-button:focus-visible, .menu-button:hover {
     outline: 2px solid var(--color-focus); 
     outline-offset: 5px;
   }
-  .button:hover {
+  .button:hover, .menu-button:hover {
     background-color: var(--color-focus);
     color: var(--color-action);
     cursor: pointer;
@@ -743,6 +796,15 @@
     color: var(--color-callout);
     text-decoration: underline;
   }
+  input:required, select:required, textarea:required, div:has(input[type="radio"]:required) {
+    border: 2px solid var(--color-alert);
+  }
+  input:invalid, select:invalid, textarea:invalid, div:has(input[type="radio"]:invalid) {
+    border: 2px solid var(--color-alert);
+  }
+  input:valid, select:valid, textarea:valid, div:has(input[type="radio"]:checked) {
+    border: 2px solid var(--color-accent);
+  }
 }
 
 @layer overrides {
@@ -758,10 +820,7 @@
     display: none;
   }
   .hero {
-    min-height: 5rem;
-    margin: 0;
-    padding-block: 0;
-    padding-inline: var(--spacing);
+    display: none;
   }
 
  .hero-content p {
@@ -811,7 +870,11 @@
   .map {
     margin-block-end: -2rem;
   }
+  footer, hr {
+    display: none;
+  }
+  td {
+    min-width: 10rem;
+  }
+
 }
-
-
-

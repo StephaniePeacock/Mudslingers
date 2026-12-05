@@ -40,7 +40,7 @@
   <!-- Google Font -->
    <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caudex:wght@400;700&family=Ysabeau+Infant&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caudex:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body class="container">
   <header class="site-header">
@@ -126,7 +126,7 @@
         </details>
       </details>
 
-      <details class="topic">
+      <details class="topic pagebreak">
         <summary>Your Creations</summary>
         <details class="question">
           <summary>
@@ -168,7 +168,7 @@
         </details>
       </details>
       
-      <details class="topic">
+      <details class="topic pagebreak">
         <summary>Private Events</summary>
         <details class="question">
           <summary>
@@ -191,7 +191,7 @@
         </details>
       </details>
       
-      <details class="topic">
+      <details class="topic pagebreak">
         <summary>Studio Details</summary>
         <details class="question">
           <summary>
@@ -243,7 +243,7 @@
       </details>  
     </section>
     <!-- Contact Section -->
-    <section class="section" id="contact" aria-labelledby="contact-header">
+    <section class="section pagebreak" id="contact" aria-labelledby="contact-header">
       <div class="section-heading">
         <h2 class="center" id="contact-header">Contact Us</h2>
       </div>
@@ -255,7 +255,7 @@
           </p>
           <div class="field">
               <label for="name">Your Name<span class="required" role="note" aria-label="required"> *</span></label>
-              <input id="name" name="name" type="text" autocomplete="name" placeholder="Clay Potter" required>
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="Clay Potter" pattern="[A-Za-z]{2,}"required>
           </div>
           <div class="field">
               <label for="email">Email Address<span class="required" role="note" aria-label="required"> *</span></label>
@@ -268,11 +268,11 @@
           <div class="field column">
               <p class="help" id="contact-method-help">Preferred Contact Method<span class="required" role="note" aria-label="required"> *</span></p>
               <label class="choice"><input id="contact-phone" name="contact" type="radio" value="phone" required> Phone</label>
-              <label class="choice"><input id="contact-email" name="contact" type="radio" value="email" required> Email</label>
+              <label class="choice"><input id="contact-email" name="contact" type="radio" value="email"> Email</label>
           </div>
         </fieldset>
-        <label for="topic">Please let us know the reason for contacting us.</label>
-        <select id="topic">
+        <label for="topic">Please let us know the reason for contacting us.<span class="required" role="note" aria-label="required"> *</span></label>
+        <select id="topic" required>
           <option value="">--Please choose an option--</option>
           <option value="booking">I want to Book a Private Event.</option>
           <option value="class">I have a question about a class.</option>
@@ -282,8 +282,8 @@
           <option value="studio">I have a question about the studio.</option>
           <option value="misc">I have a question about something else not listed.</option>
         </select>
-        <label for="message">Tell us about your question.</label>
-        <textarea id="message" name="message" placeholder=""></textarea>
+        <label for="message">Tell us about your question.<span class="required" role="note" aria-label="required"> *</span></label>
+        <textarea id="message" name="message" placeholder="" required></textarea>
         <button class="button" type="submit">Send Message</button>
       </form>
     </section>
